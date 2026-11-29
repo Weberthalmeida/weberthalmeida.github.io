@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>Central de Ofertas</title></head>
+<body>
+  <h1>Autorização recebida</h1>
+  <p>Copie o código abaixo:</p>
+  <pre id="code"></pre>
+  <script>
+    document.getElementById('code').textContent =
+      new URLSearchParams(location.search).get('code') || '(nenhum código)';
+  </script>
+</body>
+</html>
