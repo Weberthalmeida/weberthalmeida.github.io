@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 db.sqlite3
 .env
+
+staticfiles/
+*.log
+.idea/
+.vscode/
+.claude/settings.local.json
+.pytest_cache/
+.coverage
+htmlcov/
