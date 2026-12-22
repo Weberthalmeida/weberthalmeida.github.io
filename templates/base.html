@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Ofertas</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f4f6;color:#222}
+header{background:#ffe600;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+.msg{padding:10px 14px;border-radius:6px;margin-bottom:8px;background:#e8e8ee}
+.msg.success{background:#d4f5dc}.msg.error{background:#fbd5d5}.msg.warning{background:#fff1c2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:8px;padding:10px;display:block;cursor:pointer;border:2px solid transparent}
+.card:has(input:checked){border-color:#3483fa}
+.card img{width:100%;height:160px;object-fit:contain}
+.off{color:#00a650;font-weight:bold}.old{text-decoration:line-through;color:#888}
+button,select{padding:8px 14px;font-size:1em}
+button.p{background:#3483fa;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.bar{position:sticky;bottom:0;background:#f4f4f6;padding:12px 0}
+</style>
+</head>
+<body>
+<header><strong>Central de Ofertas</strong>
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sair</button></form>{% endif %}
+</header>
+<main>
+{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="get">
+  <label>Nicho: <select name="nicho" onchange="this.form.submit()">
+    <option value="">— escolha —</option>
+    {% for n in nichos %}<option value="{{ n.pk }}" {% if nicho and nicho.pk == n.pk %}selected{% endif %}>{{ n.nome }}</option>{% endfor %}
+  </select></label>
+</form>
+{% if not nichos %}<p>Nenhum nicho cadastrado. Adicione em <a href="/admin/ofertas/nicho/add/">Admin → Nichos</a>.</p>{% endif %}
+{% if nicho %}
+<form method="post" action="{% url 'enviar' %}">{% csrf_token %}
+<input type="hidden" name="nicho" value="{{ nicho.pk }}">
+<h3>{{ ofertas|length }} oferta(s) com desconto</h3>
+<div class="grid">
+{% for o in ofertas %}
+<label class="card">
+  <input type="checkbox" name="item" value="{{ o.id }}" {% if o.enviado %}disabled{% endif %}>
+  <img src="{{ o.imagem }}" alt="">
+  <div>{{ o.titulo }}</div>
+  <div class="old">R$ {{ o.preco_original }}</div>
+  <div><strong>R$ {{ o.preco }}</strong> <span class="off">{{ o.desconto }}% OFF</span></div>
+  {% if o.enviado %}<small>✔ já enviada</small>{% endif %}
+</label>
+{% endfor %}
+</div>
+<div class="bar"><button class="p">Enviar selecionadas ao Telegram</button></div>
+</form>
+{% endif %}
+{% endblock %}

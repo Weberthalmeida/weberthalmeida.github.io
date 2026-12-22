@@ -1,0 +1,4 @@
+django~=6.1.4
+django-axes~=9.1
+requests~=2.34
+python-dotenv~=1.2
